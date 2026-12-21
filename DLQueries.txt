@@ -1,0 +1,15 @@
+Online Shopping System Ontology - DL Queries
+
+1) Find Large Orders (orders with total > 1000 EGP)
+LargeOrder
+Expected individuals:
+- Order1001
+- Order1003
+- Order1004
+
+2) Find Premium Customers (customers with at least 3 distinct orders)
+PremiumCustomer
+Expected individuals:
+- Ahmed
+
+Run HermiT first in Protégé and confirm consistency before running DL Query.

@@ -1,0 +1,46 @@
+مشروع Online Shopping System Ontology
+=====================================
+
+الملفات:
+1) OnlineShoppingSystem.owl — ملف الـOntology الرئيسي بصيغة OWL RDF/XML.
+2) Report Final.pdf — التقرير النهائي للمشروع.
+3) OnlineShoppingQueries.rq — استعلامات SPARQL.
+4) DLQueries.txt — أمثلة DL Query والنتائج المتوقعة.
+5) OnlineShopping_OntoGraf.graph — إعدادات عرض OntoGraf.
+6) class_hierarchy.png — رسم توضيحي للـClass Hierarchy.
+طريقة فتح وتشغيل المشروع في Protégé:
+1. افتح Protégé Desktop.
+2. من File اختر Open، ثم اختر OnlineShoppingSystem.owl.
+3. من قائمة Reasoner اختر HermiT ثم Start reasoner.
+4. تحقق من أن الـOntology متوافقة (Consistent).
+5. افتح DL Query ونفّذ:
+      LargeOrder
+   النتيجة المتوقعة: Order1001 وOrder1003 وOrder1004.
+6. نفّذ:
+      PremiumCustomer
+   النتيجة المتوقعة: Ahmed.
+7. افتح تبويب SPARQL المتاح في إصدار Protégé لديك، ثم شغّل كل Query في OnlineShoppingQueries.rq على حدة.
+   - الاستعلام الأول يعرض الطلبات التي تتجاوز 1000 EGP.
+   - الاستعلام الثاني يعرض المنتجات المرتبطة مباشرة بتصنيف ElectronicsCategory.
+8. افتح OntoGraf أو VOWL لعرض الـClasses والـProperties والـIndividuals، واحفظ Screenshot.
+
+نتائج الاستعلامات المتوقعة:
+- الطلبات الأعلى من 1000 EGP:
+  Order1001 = 25450.00
+  Order1003 = 18000.00
+  Order1004 = 1090.00
+- منتجات Electronics:
+  Laptop, Samsung Smart TV, Smartphone, Wireless Mouse
+
+مهم قبل التسليم:
+- ملف OWL تم إنشاؤه بصيغة RDF/XML وتمت قراءته والتحقق من بنائه وخصائصه برمجياً.
+- تم تشغيل استعلامات SPARQL على الرسم البياني محلياً والتحقق من النتائج أعلاه.
+- لم يتم تشغيل HermiT داخل واجهة Protégé أو التقاط صور من البرنامج في بيئة الإنشاء الحالية؛ لذلك شغّل HermiT بنفسك والتقط Screenshots المطلوبة قبل التسليم النهائي.
+- صورة الـClass Hierarchy في التقرير رسم توضيحي مولّد من النموذج وليست Screenshot من OntoGraf/VOWL. التقط صورة فعلية من Protégé لإكمال دليل الـVisualization.
+
+ملاحظة: جميع بيانات العملاء والطلبات والمنتجات والبائعين بيانات تجريبية خيالية للمشروع.
+
+
+
+
+

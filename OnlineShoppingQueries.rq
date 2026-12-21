@@ -1,0 +1,27 @@
+# Online Shopping System Ontology - SPARQL queries
+# The prefix must match the Ontology IRI defined in OnlineShoppingSystem.owl.
+
+PREFIX : <http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Query 1: Orders with a total greater than 1000 EGP, largest first.
+SELECT ?order ?total
+WHERE {
+    ?order a :Order ;
+           :orderTotal ?total .
+    FILTER(?total > 1000)
+}
+ORDER BY DESC(?total)
+
+# ------------------------------------------------------------------
+
+# Query 2: Products directly assigned to the Electronics category.
+PREFIX : <http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#>
+
+SELECT ?product ?name ?price
+WHERE {
+    ?product :belongsToCategory :ElectronicsCategory ;
+             :productName ?name ;
+             :productPrice ?price .
+}
+ORDER BY ?name
