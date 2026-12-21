@@ -8,10 +8,6 @@
 
 <br>
 
-<img src="https://img.shields.io/badge/OWL-2-7B2FF7?style=for-the-badge" alt="OWL 2" />
-<img src="https://img.shields.io/badge/Built%20with-Prot%C3%A9g%C3%A9-2669B3?style=for-the-badge" alt="Built with Protégé" />
-<img src="https://img.shields.io/badge/Queries-SPARQL-E97627?style=for-the-badge" alt="SPARQL" />
-<img src="https://img.shields.io/badge/Format-RDF%2FXML-4B5563?style=for-the-badge" alt="RDF/XML" />
 
 <br>
 
@@ -112,4 +108,5 @@ Run the examples in [OnlineShoppingQueries.rq](OnlineShoppingQueries.rq):
 <div align="center">
   <sub>Built as a Knowledgebase Management course project.</sub>
 </div>
+
 
