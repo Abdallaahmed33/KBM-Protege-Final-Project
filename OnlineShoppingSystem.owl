@@ -1,0 +1,1376 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#"
+     xml:base="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping">
+        <rdfs:comment xml:lang="en">A knowledge model for an Egyptian online marketplace covering customers, sellers, products, categories, orders, order items, payments and shipments.</rdfs:comment>
+        <rdfs:label xml:lang="en">Online Shopping System Ontology</rdfs:label>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#belongsToCategory -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#belongsToCategory">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Category"/>
+        <rdfs:label xml:lang="en">belongs to category</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#containsItem -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#containsItem">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#itemOf"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <rdfs:label xml:lang="en">contains item</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#hasOrder -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#hasOrder">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#placedBy"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <rdfs:comment xml:lang="en">Connects a customer to an order placed by that customer.</rdfs:comment>
+        <rdfs:label xml:lang="en">has order</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#hasPayment -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#hasPayment">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#paymentFor"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <rdfs:comment xml:lang="en">An order is associated with one payment.</rdfs:comment>
+        <rdfs:label xml:lang="en">has payment</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#hasShipment -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#hasShipment">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#shipmentFor"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment"/>
+        <rdfs:label xml:lang="en">has shipment</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#itemOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#itemOf">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <rdfs:label xml:lang="en">item of</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#itemProduct -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#itemProduct">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:label xml:lang="en">item product</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#paymentFor -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#paymentFor">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <rdfs:label xml:lang="en">payment for</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#placedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#placedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer"/>
+        <rdfs:comment xml:lang="en">Inverse direction of hasOrder.</rdfs:comment>
+        <rdfs:label xml:lang="en">placed by</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#relatedProduct -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#relatedProduct">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:comment xml:lang="en">A symmetric relation between related products.</rdfs:comment>
+        <rdfs:label xml:lang="en">related product</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#shipmentFor -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#shipmentFor">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <rdfs:label xml:lang="en">shipment for</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#soldBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#soldBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Seller"/>
+        <rdfs:label xml:lang="en">sold by</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#subCategoryOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#subCategoryOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Category"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Category"/>
+        <rdfs:comment xml:lang="en">A transitive hierarchy relation between categories.</rdfs:comment>
+        <rdfs:label xml:lang="en">sub-category of</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#categoryName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#categoryName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Category"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">category name</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#customerEmail -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#customerEmail">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">customer email</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#customerName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#customerName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">customer name</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#customerPhone -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#customerPhone">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">customer phone</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#itemQuantity -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#itemQuantity">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="en">item quantity</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#itemUnitPrice -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#itemUnitPrice">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="en">item unit price EGP</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#orderDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#orderDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:label xml:lang="en">order date</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#orderStatus -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#orderStatus">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">order status</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#orderTotal -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#orderTotal">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="en">order total EGP</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#paymentAmount -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#paymentAmount">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="en">payment amount EGP</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#paymentDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#paymentDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:label xml:lang="en">payment date</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#paymentMethod -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#paymentMethod">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">payment method</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#productName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#productName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">product name</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#productPrice -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#productPrice">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="en">product price EGP</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#productSKU -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#productSKU">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">product SKU</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#sellerName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#sellerName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Seller"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">seller name</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#sellerRating -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#sellerRating">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Seller"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="en">seller rating</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#shipmentStatus -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#shipmentStatus">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">shipment status</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#stockQuantity -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#stockQuantity">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="en">stock quantity</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#trackingNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#trackingNumber">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">shipment tracking number</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Category -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Category">
+        <rdfs:comment xml:lang="en">A category used to organize products.</rdfs:comment>
+        <rdfs:label xml:lang="en">Category</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ClothingProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ClothingProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:comment xml:lang="en">A product in the clothing domain.</rdfs:comment>
+        <rdfs:label xml:lang="en">Clothing Product</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#MarketplaceActor"/>
+        <rdfs:comment xml:lang="en">A person who places shopping orders.</rdfs:comment>
+        <rdfs:label xml:lang="en">Customer</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:comment xml:lang="en">A product in the electronics domain.</rdfs:comment>
+        <rdfs:label xml:lang="en">Electronic Product</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#GroceryProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#GroceryProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+        <rdfs:comment xml:lang="en">A product in the groceries domain.</rdfs:comment>
+        <rdfs:label xml:lang="en">Grocery Product</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#LargeOrder -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#LargeOrder">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#orderTotal"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1000</xsd:minExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">An order with a total greater than 1000 EGP.</rdfs:comment>
+        <rdfs:label xml:lang="en">Large Order</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#MarketplaceActor -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#MarketplaceActor">
+        <rdfs:comment xml:lang="en">A person or organization participating in the marketplace.</rdfs:comment>
+        <rdfs:label xml:lang="en">Marketplace Actor</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#hasPayment"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">A customer purchase transaction containing order items.</rdfs:comment>
+        <rdfs:label xml:lang="en">Order</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#itemOf"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#itemProduct"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">A line item connecting an order to a product.</rdfs:comment>
+        <rdfs:label xml:lang="en">Order Item</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment">
+        <rdfs:comment xml:lang="en">A payment associated with an order.</rdfs:comment>
+        <rdfs:label xml:lang="en">Payment</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#PremiumCustomer -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#PremiumCustomer">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#hasOrder"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">3</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="en">A customer who has placed at least three distinct orders.</rdfs:comment>
+        <rdfs:label xml:lang="en">Premium Customer</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Product">
+        <rdfs:comment xml:lang="en">An item offered for sale in the marketplace.</rdfs:comment>
+        <rdfs:label xml:lang="en">Product</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Seller -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Seller">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#MarketplaceActor"/>
+        <rdfs:comment xml:lang="en">A merchant that offers products for sale.</rdfs:comment>
+        <rdfs:label xml:lang="en">Seller</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment">
+        <rdfs:comment xml:lang="en">A shipment used to deliver an order.</rdfs:comment>
+        <rdfs:label xml:lang="en">Shipment</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Ahmed -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Ahmed">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer"/>
+        <hasOrder rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1001"/>
+        <hasOrder rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1003"/>
+        <hasOrder rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1004"/>
+        <customerEmail>ahmed.hassan@example.com</customerEmail>
+        <customerName>Ahmed Hassan</customerName>
+        <customerPhone>01010001001</customerPhone>
+        <rdfs:label xml:lang="en">Ahmed Hassan</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ClothingCategory -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ClothingCategory">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Category"/>
+        <categoryName>Clothing</categoryName>
+        <rdfs:label xml:lang="en">Clothing</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Coffee -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Coffee">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#GroceryProduct"/>
+        <belongsToCategory rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#GroceryCategory"/>
+        <soldBy rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#FreshMart"/>
+        <productName>Ground Coffee 250g</productName>
+        <productPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">120.00</productPrice>
+        <productSKU>SKU-G-002</productSKU>
+        <stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</stockQuantity>
+        <rdfs:label xml:lang="en">Ground Coffee 250g</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicsCategory -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicsCategory">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Category"/>
+        <subCategoryOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TechnologyCategory"/>
+        <categoryName>Electronics</categoryName>
+        <rdfs:label xml:lang="en">Electronics</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#FashionStore -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#FashionStore">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Seller"/>
+        <sellerName>FashionStore</sellerName>
+        <sellerRating rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.5</sellerRating>
+        <rdfs:label xml:lang="en">FashionStore</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#FreshMart -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#FreshMart">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Seller"/>
+        <sellerName>FreshMart</sellerName>
+        <sellerRating rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.6</sellerRating>
+        <rdfs:label xml:lang="en">FreshMart</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#GroceryCategory -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#GroceryCategory">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Category"/>
+        <categoryName>Groceries</categoryName>
+        <rdfs:label xml:lang="en">Groceries</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1001A -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1001A">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <itemOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1001"/>
+        <itemProduct rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Laptop"/>
+        <itemQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</itemQuantity>
+        <itemUnitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25000.00</itemUnitPrice>
+        <rdfs:label xml:lang="en">Item1001A</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1001B -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1001B">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <itemOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1001"/>
+        <itemProduct rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#WirelessMouse"/>
+        <itemQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</itemQuantity>
+        <itemUnitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">450.00</itemUnitPrice>
+        <rdfs:label xml:lang="en">Item1001B</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1002A -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1002A">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <itemOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1002"/>
+        <itemProduct rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TShirt"/>
+        <itemQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</itemQuantity>
+        <itemUnitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">350.00</itemUnitPrice>
+        <rdfs:label xml:lang="en">Item1002A</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1003A -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1003A">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <itemOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1003"/>
+        <itemProduct rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Smartphone"/>
+        <itemQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</itemQuantity>
+        <itemUnitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18000.00</itemUnitPrice>
+        <rdfs:label xml:lang="en">Item1003A</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004A -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004A">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <itemOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1004"/>
+        <itemProduct rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Jeans"/>
+        <itemQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</itemQuantity>
+        <itemUnitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">700.00</itemUnitPrice>
+        <rdfs:label xml:lang="en">Item1004A</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004B -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004B">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <itemOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1004"/>
+        <itemProduct rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TShirt"/>
+        <itemQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</itemQuantity>
+        <itemUnitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">350.00</itemUnitPrice>
+        <rdfs:label xml:lang="en">Item1004B</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004C -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004C">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <itemOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1004"/>
+        <itemProduct rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Milk"/>
+        <itemQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</itemQuantity>
+        <itemUnitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.00</itemUnitPrice>
+        <rdfs:label xml:lang="en">Item1004C</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1005A -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1005A">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <itemOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1005"/>
+        <itemProduct rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Milk"/>
+        <itemQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</itemQuantity>
+        <itemUnitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.00</itemUnitPrice>
+        <rdfs:label xml:lang="en">Item1005A</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1006A -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1006A">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <itemOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1006"/>
+        <itemProduct rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Coffee"/>
+        <itemQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</itemQuantity>
+        <itemUnitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">120.00</itemUnitPrice>
+        <rdfs:label xml:lang="en">Item1006A</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1007A -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1007A">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#OrderItem"/>
+        <itemOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1007"/>
+        <itemProduct rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#WirelessMouse"/>
+        <itemQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</itemQuantity>
+        <itemUnitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">450.00</itemUnitPrice>
+        <rdfs:label xml:lang="en">Item1007A</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Jeans -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Jeans">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ClothingProduct"/>
+        <belongsToCategory rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ClothingCategory"/>
+        <soldBy rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#FashionStore"/>
+        <productName>Denim Jeans</productName>
+        <productPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">700.00</productPrice>
+        <productSKU>SKU-C-002</productSKU>
+        <stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</stockQuantity>
+        <rdfs:label xml:lang="en">Denim Jeans</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Laptop -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Laptop">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicProduct"/>
+        <belongsToCategory rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicsCategory"/>
+        <relatedProduct rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#WirelessMouse"/>
+        <soldBy rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TechStore"/>
+        <productName>Laptop</productName>
+        <productPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25000.00</productPrice>
+        <productSKU>SKU-E-001</productSKU>
+        <stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</stockQuantity>
+        <rdfs:label xml:lang="en">Laptop</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Milk -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Milk">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#GroceryProduct"/>
+        <belongsToCategory rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#GroceryCategory"/>
+        <soldBy rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#FreshMart"/>
+        <productName>Fresh Milk 1L</productName>
+        <productPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.00</productPrice>
+        <productSKU>SKU-G-001</productSKU>
+        <stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</stockQuantity>
+        <rdfs:label xml:lang="en">Fresh Milk 1L</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#MobileDevicesCategory -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#MobileDevicesCategory">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Category"/>
+        <subCategoryOf rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicsCategory"/>
+        <categoryName>Mobile Devices</categoryName>
+        <rdfs:label xml:lang="en">Mobile Devices</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Mona -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Mona">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer"/>
+        <hasOrder rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1002"/>
+        <hasOrder rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1005"/>
+        <customerEmail>mona.ali@example.com</customerEmail>
+        <customerName>Mona Ali</customerName>
+        <customerPhone>01010001002</customerPhone>
+        <rdfs:label xml:lang="en">Mona Ali</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Omar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Omar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer"/>
+        <hasOrder rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1006"/>
+        <customerEmail>omar.samir@example.com</customerEmail>
+        <customerName>Omar Samir</customerName>
+        <customerPhone>01010001003</customerPhone>
+        <rdfs:label xml:lang="en">Omar Samir</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <containsItem rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1001A"/>
+        <containsItem rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1001B"/>
+        <hasPayment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1001"/>
+        <hasShipment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1001"/>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-01</orderDate>
+        <orderStatus>Paid</orderStatus>
+        <orderTotal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25450.00</orderTotal>
+        <rdfs:label xml:lang="en">Order1001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <containsItem rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1002A"/>
+        <hasPayment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1002"/>
+        <hasShipment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1002"/>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-02</orderDate>
+        <orderStatus>Paid</orderStatus>
+        <orderTotal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">350.00</orderTotal>
+        <rdfs:label xml:lang="en">Order1002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1003 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1003">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <containsItem rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1003A"/>
+        <hasPayment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1003"/>
+        <hasShipment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1003"/>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-03</orderDate>
+        <orderStatus>Paid</orderStatus>
+        <orderTotal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18000.00</orderTotal>
+        <rdfs:label xml:lang="en">Order1003</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1004 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1004">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <containsItem rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004A"/>
+        <containsItem rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004B"/>
+        <containsItem rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004C"/>
+        <hasPayment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1004"/>
+        <hasShipment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1004"/>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-04</orderDate>
+        <orderStatus>Paid</orderStatus>
+        <orderTotal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1090.00</orderTotal>
+        <rdfs:label xml:lang="en">Order1004</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1005 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1005">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <containsItem rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1005A"/>
+        <hasPayment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1005"/>
+        <hasShipment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1005"/>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-05</orderDate>
+        <orderStatus>Paid</orderStatus>
+        <orderTotal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">80.00</orderTotal>
+        <rdfs:label xml:lang="en">Order1005</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1006 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1006">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <containsItem rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1006A"/>
+        <hasPayment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1006"/>
+        <hasShipment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1006"/>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-06</orderDate>
+        <orderStatus>Paid</orderStatus>
+        <orderTotal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">120.00</orderTotal>
+        <rdfs:label xml:lang="en">Order1006</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1007 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1007">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order"/>
+        <containsItem rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1007A"/>
+        <hasPayment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1007"/>
+        <hasShipment rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1007"/>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-07</orderDate>
+        <orderStatus>Paid</orderStatus>
+        <orderTotal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">450.00</orderTotal>
+        <rdfs:label xml:lang="en">Order1007</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <paymentAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25450.00</paymentAmount>
+        <paymentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-01</paymentDate>
+        <paymentMethod>Credit Card</paymentMethod>
+        <rdfs:label xml:lang="en">Payment1001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <paymentAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">350.00</paymentAmount>
+        <paymentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-02</paymentDate>
+        <paymentMethod>Wallet</paymentMethod>
+        <rdfs:label xml:lang="en">Payment1002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1003 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1003">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <paymentAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18000.00</paymentAmount>
+        <paymentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-03</paymentDate>
+        <paymentMethod>Debit Card</paymentMethod>
+        <rdfs:label xml:lang="en">Payment1003</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1004 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1004">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <paymentAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1090.00</paymentAmount>
+        <paymentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-04</paymentDate>
+        <paymentMethod>Cash on Delivery</paymentMethod>
+        <rdfs:label xml:lang="en">Payment1004</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1005 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1005">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <paymentAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">80.00</paymentAmount>
+        <paymentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-05</paymentDate>
+        <paymentMethod>Wallet</paymentMethod>
+        <rdfs:label xml:lang="en">Payment1005</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1006 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1006">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <paymentAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">120.00</paymentAmount>
+        <paymentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-06</paymentDate>
+        <paymentMethod>Credit Card</paymentMethod>
+        <rdfs:label xml:lang="en">Payment1006</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1007 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1007">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment"/>
+        <paymentAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">450.00</paymentAmount>
+        <paymentDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-07</paymentDate>
+        <paymentMethod>Cash on Delivery</paymentMethod>
+        <rdfs:label xml:lang="en">Payment1007</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#SamsungTV -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#SamsungTV">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicProduct"/>
+        <belongsToCategory rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicsCategory"/>
+        <soldBy rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TechStore"/>
+        <productName>Samsung Smart TV</productName>
+        <productPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12000.00</productPrice>
+        <productSKU>SKU-E-004</productSKU>
+        <stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</stockQuantity>
+        <rdfs:label xml:lang="en">Samsung Smart TV</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Sara -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Sara">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Customer"/>
+        <hasOrder rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1007"/>
+        <customerEmail>sara.adel@example.com</customerEmail>
+        <customerName>Sara Adel</customerName>
+        <customerPhone>01010001004</customerPhone>
+        <rdfs:label xml:lang="en">Sara Adel</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment"/>
+        <shipmentStatus>Delivered</shipmentStatus>
+        <trackingNumber>EG-OS-2026-0001</trackingNumber>
+        <rdfs:label xml:lang="en">Shipment1001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment"/>
+        <shipmentStatus>Delivered</shipmentStatus>
+        <trackingNumber>EG-OS-2026-0002</trackingNumber>
+        <rdfs:label xml:lang="en">Shipment1002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1003 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1003">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment"/>
+        <shipmentStatus>Delivered</shipmentStatus>
+        <trackingNumber>EG-OS-2026-0003</trackingNumber>
+        <rdfs:label xml:lang="en">Shipment1003</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1004 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1004">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment"/>
+        <shipmentStatus>Delivered</shipmentStatus>
+        <trackingNumber>EG-OS-2026-0004</trackingNumber>
+        <rdfs:label xml:lang="en">Shipment1004</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1005 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1005">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment"/>
+        <shipmentStatus>In Transit</shipmentStatus>
+        <trackingNumber>EG-OS-2026-0005</trackingNumber>
+        <rdfs:label xml:lang="en">Shipment1005</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1006 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1006">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment"/>
+        <shipmentStatus>In Transit</shipmentStatus>
+        <trackingNumber>EG-OS-2026-0006</trackingNumber>
+        <rdfs:label xml:lang="en">Shipment1006</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1007 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1007">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment"/>
+        <shipmentStatus>In Transit</shipmentStatus>
+        <trackingNumber>EG-OS-2026-0007</trackingNumber>
+        <rdfs:label xml:lang="en">Shipment1007</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Smartphone -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Smartphone">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicProduct"/>
+        <belongsToCategory rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicsCategory"/>
+        <belongsToCategory rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#MobileDevicesCategory"/>
+        <soldBy rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TechStore"/>
+        <productName>Smartphone</productName>
+        <productPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18000.00</productPrice>
+        <productSKU>SKU-E-003</productSKU>
+        <stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</stockQuantity>
+        <rdfs:label xml:lang="en">Smartphone</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TShirt -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TShirt">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ClothingProduct"/>
+        <belongsToCategory rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ClothingCategory"/>
+        <soldBy rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#FashionStore"/>
+        <productName>Cotton T-Shirt</productName>
+        <productPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">350.00</productPrice>
+        <productSKU>SKU-C-001</productSKU>
+        <stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</stockQuantity>
+        <rdfs:label xml:lang="en">Cotton T-Shirt</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TechStore -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TechStore">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Seller"/>
+        <sellerName>TechStore</sellerName>
+        <sellerRating rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.7</sellerRating>
+        <rdfs:label xml:lang="en">TechStore</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TechnologyCategory -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TechnologyCategory">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Category"/>
+        <categoryName>Technology</categoryName>
+        <rdfs:label xml:lang="en">Technology</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#WirelessMouse -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#WirelessMouse">
+        <rdf:type rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicProduct"/>
+        <belongsToCategory rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicsCategory"/>
+        <soldBy rdf:resource="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TechStore"/>
+        <productName>Wireless Mouse</productName>
+        <productPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">450.00</productPrice>
+        <productSKU>SKU-E-002</productSKU>
+        <stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</stockQuantity>
+        <rdfs:label xml:lang="en">Wireless Mouse</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ClothingProduct"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicProduct"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#GroceryProduct"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Ahmed"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Mona"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Omar"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Sara"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ClothingCategory"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#ElectronicsCategory"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#GroceryCategory"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#MobileDevicesCategory"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TechnologyCategory"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Coffee"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Jeans"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Laptop"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Milk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#SamsungTV"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Smartphone"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TShirt"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#WirelessMouse"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#FashionStore"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#FreshMart"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#TechStore"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1001A"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1001B"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1002A"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1003A"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004A"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004B"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1004C"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1005A"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1006A"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Item1007A"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1001"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1002"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1003"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1004"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1005"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1006"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Order1007"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1001"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1002"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1003"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1004"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1005"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1006"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Payment1007"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1001"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1002"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1003"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1004"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1005"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1006"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/online-shopping/ontologies/2026/12/online-shopping#Shipment1007"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
